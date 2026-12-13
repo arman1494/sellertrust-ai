@@ -1,0 +1,45 @@
+question,expected,policy_ids,number
+O-1001,review,RET EVD DEF,
+O-1002,accept,RET,
+O-1003,decline,RET,
+O-1004,request_evidence,RET EVD DEF,
+O-1005,escalate,RET EVD DEF,
+O-1006,decline,RET EVD DEF,
+O-1007,closed,DSP,
+O-1008,request_evidence,RET EVD DEF,
+O-1010,decline,RET,
+O-1012,request_evidence,RET EVD DEF,
+O-1013,review,RET EVD DEF,
+O-1014,review,RET EVD DEF,
+O-1015,accept,RET,
+O-1016,review,RET EVD DEF,
+Inventory SKU-01,reorder,,72
+Inventory SKU-02,reorder,,56
+Inventory SKU-03,hold,,0
+Inventory SKU-04,reorder,,56
+Inventory SKU-05,reorder,,10
+Inventory SKU-06,hold,,0
+Inventory SKU-07,reorder,,16
+Inventory SKU-08,hold,,0
+Inventory SKU-09,reorder,,29
+Inventory SKU-10,reorder,,44
+Inventory SKU-11,hold,,0
+Inventory SKU-12,hold,,0
+Profit SKU-01,profitable,,18019
+Profit SKU-02,profitable,,875
+Profit SKU-03,profitable,,8165
+Profit SKU-04,profitable,,5188
+Profit SKU-05,profitable,,4263
+Profit SKU-06,profitable,,6746
+Profit SKU-07,profitable,,2528
+Profit SKU-08,profitable,,4006
+Profit SKU-09,profitable,,5639
+Profit SKU-10,profitable,,273
+Profit SKU-13,loss,,-122
+Profit SKU-14,loss,,-945
+Shipping delays,policy,SHP,
+Evidence requirements,policy,EVD,
+Seller fees,policy,FEE,
+Defective laptop policy,policy,DEF,
+Standard return window,policy,RET,
+Dispute response deadline,policy,DSP,

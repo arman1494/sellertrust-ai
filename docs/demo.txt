@@ -1,0 +1,96 @@
+SellerTrust AI | simulated inference | fictional Northstar Market
+MCP {'Finance': ['calculate_margin', 'calculate_profit', 'get_product_costs'], 'Inventory': ['calculate_stock_coverage', 'get_inventory', 'get_sales_history', 'get_supplier_lead_time', 'list_inventory', 'propose_replenishment'], 'Knowledge': ['get_policy', 'search_policies'], 'Orders': ['get_complaint', 'get_dispute_status', 'get_order', 'list_orders']}
+Cross-seller order blocked
+
+> Investigate O-1001
+start "Simulated inference"
+request "get_order"
+request "get_complaint"
+request "get_dispute_status"
+request "search_policies"
+retrieval "RET (0.54), DEF (0.00), DSP (0.00)"
+votes {"counts": {"decline": 5}, "agreement": 1.0}
+assessment {"facts": ["O-1001 \u00b7 Atlas Laptop 14 \u00b7 $899.00", "Delivered 2026-05-26 \u00b7 35 days ago", "defect \u00b7 evidence verified \u00b7 open"], "policies": ["RET"], "calculations": {}, "missing": [], "recommendation": "decline", "citations": ["RET v2026.1 \u00a71"], "justification": "The standard window is 30 days from delivery.", "next_actions": ["Decline the return under the applicable time limit."]}
+validation "missing defect exception"
+reflexion {"attempt": 1, "issue": "missing defect exception", "correction": "Retrieve EVD and DEF before applying the standard window."}
+request "search_policies"
+retrieval "EVD (0.67), DSP (0.13), SHP (0.13)"
+request "search_policies"
+retrieval "DEF (0.37), EVD (0.09), RET (0.09)"
+votes {"counts": {"review": 5}, "agreement": 1.0}
+assessment {"facts": ["O-1001 \u00b7 Atlas Laptop 14 \u00b7 $899.00", "Delivered 2026-05-26 \u00b7 35 days ago", "defect \u00b7 evidence verified \u00b7 open"], "policies": ["RET", "EVD", "DEF"], "calculations": {}, "missing": [], "recommendation": "review", "citations": ["RET v2026.1 \u00a71", "EVD v2026.1 \u00a71", "DEF v2026.1 \u00a71"], "justification": "Defective products have a 60-day window. Verified evidence is required.", "next_actions": ["Offer a repair or replacement review."]}
+validation "Evidence and rules verified"
+memory "Verified correction saved for 30 days"
+answer "O-1001 \u00b7 Atlas Laptop 14 \u00b7 $899.00"
+answer "Delivered 2026-05-26 \u00b7 35 days ago"
+answer "defect \u00b7 evidence verified \u00b7 open"
+answer "Defective products have a 60-day window. Verified evidence is required."
+answer "Offer a repair or replacement review."
+sources "RET v2026.1 \u00a71 \u00b7 EVD v2026.1 \u00a71 \u00b7 DEF v2026.1 \u00a71"
+usage {"tools": 6, "models": 16, "tokens": 0, "ms": 109}
+
+> Investigate O-1001
+start "Simulated inference"
+memory "Verified lesson \u00b7 include defect and evidence policies"
+request "get_order"
+request "get_complaint"
+request "get_dispute_status"
+request "search_policies"
+retrieval "RET (0.54), DEF (0.00), DSP (0.00)"
+request "search_policies"
+retrieval "EVD (0.67), DSP (0.13), SHP (0.13)"
+request "search_policies"
+retrieval "DEF (0.37), EVD (0.09), RET (0.09)"
+votes {"counts": {"review": 5}, "agreement": 1.0}
+assessment {"facts": ["O-1001 \u00b7 Atlas Laptop 14 \u00b7 $899.00", "Delivered 2026-05-26 \u00b7 35 days ago", "defect \u00b7 evidence verified \u00b7 open"], "policies": ["RET", "EVD", "DEF"], "calculations": {}, "missing": [], "recommendation": "review", "citations": ["RET v2026.1 \u00a71", "EVD v2026.1 \u00a71", "DEF v2026.1 \u00a71"], "justification": "Defective products have a 60-day window. Verified evidence is required.", "next_actions": ["Offer a repair or replacement review."]}
+validation "Evidence and rules verified"
+answer "O-1001 \u00b7 Atlas Laptop 14 \u00b7 $899.00"
+answer "Delivered 2026-05-26 \u00b7 35 days ago"
+answer "defect \u00b7 evidence verified \u00b7 open"
+answer "Defective products have a 60-day window. Verified evidence is required."
+answer "Offer a repair or replacement review."
+sources "RET v2026.1 \u00a71 \u00b7 EVD v2026.1 \u00a71 \u00b7 DEF v2026.1 \u00a71"
+usage {"tools": 6, "models": 11, "tokens": 0, "ms": 89}
+
+> Stock coverage SKU-01
+start "Simulated inference"
+request "get_inventory"
+request "get_sales_history"
+request "get_supplier_lead_time"
+request "calculate_stock_coverage"
+assessment {"facts": ["SKU-01 \u00b7 Atlas Laptop 14 \u00b7 8 on hand", "Northwind Supply \u00b7 7 days lead time"], "policies": [], "calculations": {"velocity": 3.8, "coverage": 2.1, "reorder": 72}, "missing": [], "recommendation": "reorder", "citations": [], "justification": "3.8 units/day \u00b7 2.1 days of cover. Target lead time plus 14 days. Suggested quantity 72.", "next_actions": ["Review replenishment with the supplier."]}
+validation "Evidence and rules verified"
+answer "SKU-01 \u00b7 Atlas Laptop 14 \u00b7 8 on hand"
+answer "Northwind Supply \u00b7 7 days lead time"
+answer "3.8 units/day \u00b7 2.1 days of cover. Target lead time plus 14 days. Suggested quantity 72."
+answer "Review replenishment with the supplier."
+usage {"tools": 4, "models": 4, "tokens": 0, "ms": 59}
+
+> Profit margin SKU-01
+start "Simulated inference"
+request "get_product_costs"
+request "calculate_profit"
+assessment {"facts": ["SKU-01 \u00b7 revenue $899.00 per unit", "Cost $601.38 \u00b7 shipping $6.53 \u00b7 ads $3.02 \u00b7 fees $107.88"], "policies": [], "calculations": {"margin": 20.04, "profit": 18019, "fee": 10788, "break_even": 69424}, "missing": [], "recommendation": "profitable", "citations": [], "justification": "Profit $180.19 \u00b7 margin 20.04% \u00b7 break-even $694.24.", "next_actions": ["Maintain the price and monitor costs."]}
+validation "Evidence and rules verified"
+answer "SKU-01 \u00b7 revenue $899.00 per unit"
+answer "Cost $601.38 \u00b7 shipping $6.53 \u00b7 ads $3.02 \u00b7 fees $107.88"
+answer "Profit $180.19 \u00b7 margin 20.04% \u00b7 break-even $694.24."
+answer "Maintain the price and monitor costs."
+usage {"tools": 2, "models": 2, "tokens": 0, "ms": 33}
+
+> What is the shipping delay policy?
+start "Simulated inference"
+request "search_policies"
+retrieval "SHP (0.67), FEE (0.09), DEF (0.00)"
+assessment {"facts": [], "policies": ["SHP"], "calculations": {}, "missing": [], "recommendation": "policy", "citations": ["SHP v2026.1 \u00a71"], "justification": "Shipping delays | SHP | 2026.1\nFictional Northstar Market policy. For a late shipment, check carrier tracking. If the parcel has no tracking update for seven days, open a carrier trace. Escalate missing proof of delivery.", "next_actions": ["Apply the cited fictional policy."]}
+validation "Evidence and rules verified"
+answer "Shipping delays | SHP | 2026.1\nFictional Northstar Market policy. For a late shipment, check carrier tracking. If the parcel has no tracking update for seven days, open a carrier trace. Escalate missing proof of delivery."
+answer "Apply the cited fictional policy."
+sources "SHP v2026.1 \u00a71"
+usage {"tools": 1, "models": 1, "tokens": 0, "ms": 20}
+
+> Propose 40 units for SKU-01
+start "Simulated inference"
+request "propose_replenishment"
+error "approval rejected"
+usage {"tools": 1, "models": 0, "tokens": 0, "ms": 17}
